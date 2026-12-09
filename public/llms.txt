@@ -1,0 +1,24 @@
+# ZYANIX Technology Solutions — B2B Lead Scraping & Outreach Pipeline
+
+> Enterprise automated client discovery, public web contact extraction, and personalized cold email outreach infrastructure.
+
+## About ZYANIX
+ZYANIX provides automated software solutions for businesses and agencies seeking predictable client acquisition. The platform eliminates manual lead research through automated search, public contact parsing, and personalized pitch generation.
+
+## Key Capabilities
+- **Targeted Discovery:** Autonomous discovery across defined regions (India, North America, Europe, Asia-Pacific, Global) and specific industry verticals (E-commerce, SaaS, Professional Services, Healthcare, Logistics).
+- **Public Contact Extraction:** Automated extraction of verified business emails, telephone numbers, and decision-maker contact points from public domain directories and websites.
+- **Personalized Outreach:** Context-aware pitch generation based on audited target operational friction, delivered via verified SMTP / transactional infrastructure (Resend).
+- **Data Ownership:** Local-first architecture where scraped leads, exported CSV records, and campaign logs remain strictly in customer-owned environments.
+
+## Services Offered
+- Web Application Engineering
+- Business Process Automation
+- Cloud Architecture & Data Infrastructure
+- Application Security Auditing
+- Technical Support & Maintenance
+
+## Official Contacts
+- Website: https://zyanix.shop
+- Inquiries: support@zyanix.shop
+- Phone: +91 9193706066

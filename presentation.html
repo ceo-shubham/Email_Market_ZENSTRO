@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZYANIX — B2B Outreach Pipeline Presentation</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --card-border: #E2E8F0;
+      --card-border-hover: #CBD5E1;
+      --blue: #2563EB;
+      --sky: #0284C7;
+      --emerald: #059669;
+      --amber: #D97706;
+      --text-main: #0F172A;
+      --text-dim: #64748B;
+      --text-muted: #94A3B8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      user-select: none;
+    }
+
+    .presentation-container {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      border-bottom: 1px solid var(--card-border);
+      background: #FFFFFF;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      background: #0F172A;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.2px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      color: var(--text-dim);
+    }
+    .slide-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 64px 32px;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      max-width: 1300px;
+      height: 100%;
+      max-height: 720px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .slide-tag {
+      font-size: 11px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .slide-heading {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.25;
+      margin-bottom: 24px;
+      color: #0F172A;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+    .card-text {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-dim);
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .checklist li {
+      font-size: 12.5px;
+      color: #334155;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+    .checklist li::before {
+      content: "[+]";
+      color: var(--blue);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    /* Email preview */
+    .email-container {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 20px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #1E293B;
+    }
+    .email-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-dim);
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 48px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--card-border);
+    }
+    .btn {
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: #0F172A;
+      border-color: #0F172A;
+      color: #ffffff;
+    }
+    .keyboard-hint {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    kbd {
+      background: #F1F5F9;
+      padding: 2px 5px;
+      border-radius: 3px;
+      border: 1px solid #CBD5E1;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+  <div class="presentation-container">
+    <header>
+      <div class="brand">
+        <div class="brand-logo">Z</div>
+        <span class="brand-title">ZYANIX Technology Solutions</span>
+        <span class="badge">Architecture Dossier</span>
+      </div>
+      <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">8</span>
+      </div>
+    </header>
+
+    <div class="viewport">
+
+      <!-- Slide 1: System Title -->
+      <div class="slide active" data-index="1">
+        <div class="slide-tag">Autonomous B2B System</div>
+        <h1 class="slide-heading" style="font-size: 40px; margin-bottom: 16px;">
+          B2B Client Discovery & Email Outreach Engine
+        </h1>
+        <p style="font-size: 16px; color: var(--text-dim); max-width: 760px; line-height: 1.6; margin-bottom: 32px;">
+          An automated system that identifies prospective corporate clients through public web indexing, parses direct executive contacts, audits operational friction points, and delivers targeted cold correspondence.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">1. Discovery Engine</div>
+            <p class="card-text">Queries Google Search API across targeted regions and industry categories with automatic CSV callset generation.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">2. Public Contact Scraping</div>
+            <p class="card-text">Headless crawling across corporate domains, parsing corporate emails, telephone numbers, and leadership profiles.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">3. Transactional Outreach</div>
+            <p class="card-text">LPU-accelerated pitch generation evaluated across sales criteria, delivered via authenticated SMTP infrastructure.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Real Problem -->
+      <div class="slide" data-index="2">
+        <div class="slide-tag">Operational Friction</div>
+        <h2 class="slide-heading">The Core Bottlenecks in Manual B2B Prospecting</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">Labor-Intensive Prospecting</div>
+            <p class="card-text">
+              Sales representatives dedicate over 60% of their operational hours to manually navigating directories, corporate websites, and search engines to gather email addresses and executive names.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-title">Low-Quality Generic Blasts</div>
+            <p class="card-text">
+              Mass mailing tools blast identical templates that fail spam heuristics. Without specific context regarding the target company's current systems, response rates drop below 2%.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-title">Prohibitive Platform Costs</div>
+            <p class="card-text">
+              Legacy enterprise database solutions require expensive annual commitments per seat, creating high barrier-to-entry for growing agencies.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: 3-Stage Pipeline -->
+      <div class="slide" data-index="3">
+        <div class="slide-tag">Technical Pipeline</div>
+        <h2 class="slide-heading">The Three-Stage Autonomous Data Flow</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">Stage 1: Discovery</div>
+            <p class="card-text">Filters target parameters: geography, industry classification, batch limit.</p>
+            <ul class="checklist">
+              <li>Google Custom Search API ingestion</li>
+              <li>Domain deduplication logic</li>
+              <li>Local CSV dataset generation</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">Stage 2: Extraction</div>
+            <p class="card-text">Crawls root, /contact, /about, and /team pages to parse verified records.</p>
+            <ul class="checklist">
+              <li>International regex phone parser</li>
+              <li>Noise suppression (filters asset/sentry emails)</li>
+              <li>Executive name & email heuristics</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">Stage 3: Outreach</div>
+            <p class="card-text">Dual-model drafting with automated copywriting scoring and delivery.</p>
+            <ul class="checklist">
+              <li>Groq LPU hardware acceleration</li>
+              <li>Plain-text to corporate HTML conversion</li>
+              <li>CAN-SPAM compliant opt-out footer</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Client Deployment Model -->
+      <div class="slide" data-index="4">
+        <div class="slide-tag">Deployment Architecture</div>
+        <h2 class="slide-heading">Turnkey Client Deployment & Data Sovereignty</h2>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Bring Your Own Key (BYOK) Architecture</div>
+            <p class="card-text">
+              When deployed for a client enterprise, the system runs as an independent instance. The client configures their own credentials (Groq, Google Cloud, Resend) directly within the Configuration interface.
+            </p>
+            <ul class="checklist" style="margin-top:16px;">
+              <li>Zero centralized data collection by ZYANIX</li>
+              <li>All scraped leads stored strictly in customer-owned CSVs</li>
+              <li>Direct client-to-API transmission over encrypted TLS</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">Standard User Workflow</div>
+            <p class="card-text">
+              Daily operation requires three straightforward steps:
+            </p>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px; font-size:12.5px; color:var(--text-dim);">
+              <div style="background:#F1F5F9; padding:10px 14px; border-radius:6px; border:1px solid #E2E8F0;">
+                <strong style="color:#0F172A;">1. Parameter Input:</strong> Select target vertical (e.g. SaaS) and territory (e.g. India), set batch count, click Run Search.
+              </div>
+              <div style="background:#F1F5F9; padding:10px 14px; border-radius:6px; border:1px solid #E2E8F0;">
+                <strong style="color:#0F172A;">2. Copy Review:</strong> Review generated pitches and evaluate model-selected drafts.
+              </div>
+              <div style="background:#F1F5F9; padding:10px 14px; border-radius:6px; border:1px solid #E2E8F0;">
+                <strong style="color:#0F172A;">3. Dispatch & Audit:</strong> Send single test or dispatch the active queue with live tracking.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Copywriting & High Deliverability -->
+      <div class="slide" data-index="5">
+        <div class="slide-tag">Copywriting Standards</div>
+        <h2 class="slide-heading">Anatomy of an Enterprise Cold Pitch</h2>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Strict Editorial Constraints</div>
+            <p class="card-text">
+              The copywriting engine enforces five core principles to maximize inbox placement:
+            </p>
+            <ul class="checklist" style="margin-top:16px;">
+              <li><strong>Zero Cliche Greetings:</strong> Bans phrases like "I hope this email finds you well".</li>
+              <li><strong>Hyper-Specific Hook:</strong> Immediately references the recipient's domain and industry context.</li>
+              <li><strong>Concrete Value Proposal:</strong> Focuses on specific automation or technical improvements.</li>
+              <li><strong>Brevity:</strong> Capped at three short paragraphs to respect executive reading time.</li>
+              <li><strong>Clear Low-Pressure CTA:</strong> Requests a brief introductory discussion.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="email-container">
+              <div class="email-meta">
+                TO: contact@targetenterprise.com<br>
+                SUBJECT: Infrastructure automation for Target Enterprise<br>
+                FROM: ZYANIX Technology Solutions &lt;support@zyanix.shop&gt;
+              </div>
+              <p style="margin-bottom:8px;">Hi Team,</p>
+              <p style="margin-bottom:8px;">While reviewing commercial software providers in the logistics sector, I noted your expanding service footprint across multiple distribution hubs.</p>
+              <p style="margin-bottom:8px;">At ZYANIX, we design custom workflow automation and web infrastructure that streamline dispatching and inventory sync—delivered within short sprint timelines with full requirement satisfaction guarantees.</p>
+              <p style="margin-bottom:12px;">Would you be open to a 10-minute introductory call this week to explore if this could support your operational workflow?</p>
+              <div style="font-size:11px; color:#64748B; border-top:1px solid #E2E8F0; padding-top:8px;">
+                ZYANIX Technology Solutions · support@zyanix.shop · +91 9193706066
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 6: Tech Stack -->
+      <div class="slide" data-index="6">
+        <div class="slide-tag">Architecture</div>
+        <h2 class="slide-heading">System Stack & Technical Specifications</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">User Interface</div>
+            <p class="card-text" style="margin-bottom:12px;">Responsive single-page application built for high operational density.</p>
+            <ul class="checklist">
+              <li>React 18 & Vite runtime</li>
+              <li>Tailwind CSS design system</li>
+              <li>Lucide technical icon set</li>
+              <li>Local storage state persistence</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">Backend API</div>
+            <p class="card-text" style="margin-bottom:12px;">Modular Node.js service managing scraping tasks and local caching.</p>
+            <ul class="checklist">
+              <li>Node.js & Express (ES Modules)</li>
+              <li>Cheerio & Axios crawling engine</li>
+              <li>CSV file export management</li>
+              <li>In-memory configuration layer</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">Cloud Integrations</div>
+            <p class="card-text" style="margin-bottom:12px;">High-throughput inference and verified email transmission.</p>
+            <ul class="checklist">
+              <li>Groq Cloud SDK (Llama 3.3 70B)</li>
+              <li>Google Custom Search JSON API</li>
+              <li>Google Generative AI (Gemini 1.5)</li>
+              <li>Resend API (Transactional delivery)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 7: Regulatory Compliance -->
+      <div class="slide" data-index="7">
+        <div class="slide-tag">Compliance & Governance</div>
+        <h2 class="slide-heading">Data Protection & Commercial Regulatory Standards</h2>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">CAN-SPAM & Global Regulations</div>
+            <p class="card-text">
+              The system adheres strictly to the United States CAN-SPAM Act, Canada's Anti-Spam Legislation (CASL), and international B2B communication guidelines:
+            </p>
+            <ul class="checklist" style="margin-top:14px;">
+              <li>Accurate sender identification in from/reply headers</li>
+              <li>Clear opt-out instructions embedded in every message</li>
+              <li>Suppression tracking preventing duplicate outreach to opted-out contacts</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">GDPR Legitimate Interest Alignment</div>
+            <p class="card-text">
+              Under Article 6(1)(f) of GDPR, B2B commercial outreach to corporate representatives regarding directly relevant enterprise services is recognized under legitimate interest:
+            </p>
+            <ul class="checklist" style="margin-top:14px;">
+              <li>Strict limitation to public corporate contact data</li>
+              <li>No sensitive or private consumer information collected</li>
+              <li>Full transparency and immediate contact deletion upon request</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 8: Summary -->
+      <div class="slide" data-index="8">
+        <div class="slide-tag">Conclusion</div>
+        <h2 class="slide-heading">Summary of Core Value</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">Zero Grunt Work</div>
+            <p class="card-text">Automates discovery, contact harvesting, and drafting into a cohesive pipeline.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">LPU Inference Speed</div>
+            <p class="card-text">Sub-second copywriting eliminates API bottlenecks during large batch runs.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Enterprise Ready</div>
+            <p class="card-text">Self-contained architecture ready for deployment across client businesses.</p>
+          </div>
+        </div>
+        <div style="margin-top:32px; text-align:center;">
+          <p style="font-size:14px; color:var(--text-dim); font-family:'JetBrains Mono', monospace;">
+            ZYANIX Technology Solutions · support@zyanix.shop · https://zyanix.shop
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>
+      <div class="keyboard-hint">
+        Navigate with <kbd>←</kbd> <kbd>→</kbd> or <kbd>Space</kbd>
+      </div>
+      <div class="controls">
+        <button class="btn" id="prevBtn" onclick="prevSlide()">Previous</button>
+        <button class="btn primary" id="nextBtn" onclick="nextSlide()">Next Slide</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let currentIdx = 1;
+    const totalSlides = 8;
+    const slides = document.querySelectorAll('.slide');
+    const currentSlideEl = document.getElementById('currentSlide');
+
+    function updateSlide(idx) {
+      if (idx < 1) idx = 1;
+      if (idx > totalSlides) idx = totalSlides;
+      currentIdx = idx;
+
+      slides.forEach(slide => {
+        const sIdx = parseInt(slide.getAttribute('data-index'));
+        if (sIdx === currentIdx) {
+          slide.classList.add('active');
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      currentSlideEl.innerText = currentIdx;
+      document.getElementById('prevBtn').disabled = currentIdx === 1;
+      document.getElementById('nextBtn').innerText = currentIdx === totalSlides ? 'Overview' : 'Next Slide';
+    }
+
+    function nextSlide() {
+      if (currentIdx < totalSlides) updateSlide(currentIdx + 1);
+      else updateSlide(1);
+    }
+
+    function prevSlide() {
+      if (currentIdx > 1) updateSlide(currentIdx - 1);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    updateSlide(1);
+  </script>
+</body>
+</html>
